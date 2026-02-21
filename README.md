@@ -4,7 +4,7 @@ A terminal-based remote control for [VLC media player](https://www.videolan.org/
 
 ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue)
 
-![Wyna Audio Panel Screenshot](https://github.com/wynainfo/wyna-audio-panel/blob/main/screenshots/main-ui.jpg?raw=true)
+![Wyna Audio Panel Screenshot](https://github.com/wynainfo/wyna-audio-panel/blob/main/screenshots/main-ui.png?raw=true)
 
 ## Why?
 
