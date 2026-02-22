@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# IDE
+.idea/
+
+# AI editors
+.continue/
+.claude/
+
+# OS
+.DS_Store
+
+# User data
+config.json
+media.json

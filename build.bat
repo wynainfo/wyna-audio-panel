@@ -2,11 +2,17 @@
 echo === Wyna Audio Panel - Build Script ===
 echo.
 
+if not exist venv (
+    echo Virtual environment not found. Running setup first...
+    echo.
+    call setup\setup.bat
+)
+
 call venv\Scripts\activate
 pip install pyinstaller >nul 2>&1
 
 echo Building executable...
-pyinstaller --onefile --name wyna-audio-panel --console --clean main.py
+pyinstaller --onefile --name wyna-audio-panel --console --clean client/main.py
 
 echo.
 if exist dist\wyna-audio-panel.exe (

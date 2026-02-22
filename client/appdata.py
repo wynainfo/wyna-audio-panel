@@ -29,7 +29,7 @@ class AppData:
     @staticmethod
     def load_json_safe(path):
         try:
-            with open(path, 'r') as f:
+            with open(path, 'r', encoding='utf-8') as f:
                 return json.load(f)
         except (FileNotFoundError, json.JSONDecodeError):
             return {}
@@ -39,16 +39,16 @@ class AppData:
         {"label": "New Item", "shortcut": "Alt+N", "action": "new_item"},
         {"label": "Config Editor", "shortcut": "Alt+C", "action": "config"},
         {"label": "Help", "shortcut": "F1", "action": "about"},
-        {"label": "Exit App", "shortcut": "Ctrl+Q", "action": "close"},
+        {"label": "Exit App", "shortcut": "Ctrl+C", "action": "close"},
     ]
     TRANSPORT_ITEMS = ["play", "pause", "stop", "repeat", "loop", "shuffle"]
     PLAYER_FOCUS = ["nothing", "timebar", "volume", "transport", "library"]
 
     def __init__(self):
         if not os.path.exists('media.json'):
-            with open('media.json', 'w') as f:
+            with open('media.json', 'w', encoding='utf-8') as f:
                 json.dump(DEFAULT_MEDIA, f, indent=2)
-        with open('media.json', 'r') as f:
+        with open('media.json', 'r', encoding='utf-8') as f:
             self.media = json.load(f)
 
         # Player state
@@ -313,7 +313,7 @@ class AppData:
             cfg["default_filter"] = "stream"
         if cfg.get("default_focus") not in ["nothing", "timebar", "volume", "transport", "library"]:
             cfg["default_focus"] = "nothing"
-        with open('config.json', 'w') as f:
+        with open('config.json', 'w', encoding='utf-8') as f:
             json.dump(cfg, f, indent=2)
         self.show_config = False
         self.save_message = "Config saved"
@@ -322,5 +322,5 @@ class AppData:
     # -- Persistence --
 
     def save_media(self):
-        with open('media.json', 'w') as f:
+        with open('media.json', 'w', encoding='utf-8') as f:
             json.dump(self.media, f, indent=2)

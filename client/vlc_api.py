@@ -1,3 +1,4 @@
+import json
 import urllib.parse
 import random
 
@@ -20,14 +21,20 @@ class VLCapi:
         self.user = cfg['user']
         self.password = cfg['password']
         self.status = {}
+        self.connection_error = False
 
     def baseurl(self) -> str:
         return f"http://{self.server}:{self.port}/requests/"
 
     def apicall(self, command: str):
         url = self.baseurl() + command
-        response = requests.get(url, auth=(self.user, self.password))
-        return response.json()
+        try:
+            response = requests.get(url, auth=(self.user, self.password), timeout=5)
+            self.connection_error = False
+            return json.loads(response.content)
+        except (requests.ConnectionError, requests.Timeout, requests.RequestException, ValueError):
+            self.connection_error = True
+            return {}
 
     def getstatus(self):
         cmd = "status.json"

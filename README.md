@@ -1,6 +1,6 @@
 # Wyna Audio Panel
 
-A terminal-based remote control for [VLC media player](https://www.videolan.org/), built with Python and curses for Windows. Manage your media library, control playback, and browse streams/files — all from the terminal.
+A terminal-based remote control for [VLC media player](https://www.videolan.org/), built with Python and curses. Manage your media library, control playback, and browse streams/files — all from the terminal. Runs on Linux, macOS, and Windows.
 
 ![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue)
 
@@ -19,49 +19,53 @@ We wanted a simple, keyboard-driven interface to control VLC running on a Raspbe
 - **Command bar** (F12) — quick commands like `stats`, `config`, `new`, `edit`, `delete`
 - **Menu overlay** (F10) with keyboard shortcuts
 - **Scrollable help** (F1) for help, lists all keybindings
-- **Server support** includes scripts to run VLC in server mode on Windows, Linux, or macOS
+- **Server support** includes scripts to run VLC in server mode on Linux, macOS, or Windows
 
 ## Requirements
 
-- Windows Terminal (cmd, PowerShell, Windows Terminal) with UTF-8 encoding
-- **VLC media player** running anywhere with the HTTP API enabled
+- A terminal emulator with UTF-8 support
+- **VLC media player** running on any OS with the HTTP API enabled
+
+### If running from source:
+- Python 3.8+
+- Python venv and pip
 
 ## Quick Start
 
-### 1. Start VLC with the HTTP API
+### Run the client
+
+Simply download the latest release for your platform from the [Releases](https://github.com/wynainfo/wyna-audio-panel/releases) page and run the executable.
+
+### Run the client from source
+
+```bash
+# Linux / macOS
+chmod +x run.sh
+./run.sh
+
+# Windows
+run.bat
+```
+
+On first run, a virtual environment is created and dependencies are installed.
+
+### Start VLC with the HTTP API
 
 Use one of the provided server scripts:
 
-Windows: `server\start-vlc.bat` 
-Linux: `server/start-vlc.sh` 
-macOS: `server/start-vlc-macos.command` 
+| Platform | Script |
+|----------|--------|
+| Linux | `server/start-vlc.sh` |
+| macOS | `server/start-vlc-macos.command` |
+| Windows | `server\start-vlc.bat` |
 
-These scripts auto-detect VLC's install location and start it with the HTTP interface on port `8080` (password: `vlc`). Override with environment variables:
+These scripts auto-detect VLC's install location and start it with the HTTP interface on port `8080` (password: `vlc`).
+
+On Linux/macOS, override with environment variables:
 
 ```bash
 VLC_HTTP_PORT=9090 VLC_HTTP_PASSWORD=secret ./server/start-vlc.sh
 ```
-
-### 2. Run the client
-
-The client is a standalone executable built with PyInstaller. Download the latest release for your platform from the Releases page and run it!
-
-### 3. Alternatively, run from source
-
-```bash
-python -m venv venv
-
-# Windows
-venv\Scripts\activate
-
-pip install -r requirements.txt
-```
-
-```bash
-python main.py
-```
-
-The client connects to VLC at `127.0.0.1:8080` by default. Press **Alt+C** to open the config editor and change the server address, port, or password.
 
 ## Keybindings
 
@@ -76,7 +80,7 @@ The client connects to VLC at `127.0.0.1:8080` by default. Press **Alt+C** to op
 | `F2` | Edit selected library item |
 | `F10` | Menu |
 | `F12` | Command bar |
-| `Ctrl+Q` | Exit |
+| `Ctrl+C` | Exit |
 
 ### Playback
 
@@ -130,21 +134,6 @@ Settings are stored in `config.json` (auto-created on first run):
 | `default_focus` | Focused panel on startup: `nothing`, `timebar`, `volume`, `transport`, or `library` |
 
 Media items are stored in `media.json`.
-
-## Project Structure
-
-```
-main.py              Main loop, threads, curses setup
-input_handlers.py    All keyboard/input handling
-ui.py                Layout, header, draw_interface
-ui_primitives.py     Shared drawing primitives (box, text field, cursor)
-overlays.py          Stats, help, config, edit, menu overlays
-appdata.py           Application state and media persistence
-vlc_api.py           VLC HTTP API client
-config.py            Config file loading and validation
-snake.py             Snake game (easter egg)
-server/              Scripts to start VLC with the HTTP API
-```
 
 ## Terminal Size
 

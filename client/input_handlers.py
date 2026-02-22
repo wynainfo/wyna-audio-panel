@@ -50,16 +50,16 @@ def match_menu_shortcut(menu_items, key, alt_key):
             return mi["action"]
         elif sc == "F1" and key == curses.KEY_F1:
             return mi["action"]
-        elif sc == "Ctrl+Q" and key == 17:
+        elif sc == "Ctrl+C" and key == 3:
             return mi["action"]
     return None
 
 
-def read_key(stdscr, alt_map):
-    """Read a key from stdscr, detecting Alt+key sequences. Returns (key, alt_key)."""
+def read_key(stdscr):
+    """Read a key from stdscr, detecting Alt+key via ESC sequences. Returns (key, alt_key)."""
     key = stdscr.getch()
     alt_key = None
-    # Unix: ESC followed by another key
+    # ESC followed by another key within 50ms is an Alt+key sequence
     if key == 27:
         stdscr.timeout(50)
         next_key = stdscr.getch()
@@ -67,10 +67,6 @@ def read_key(stdscr, alt_map):
         if next_key != -1:
             alt_key = next_key
             key = -1
-    # Windows (PDCurses): special Alt key codes
-    elif key in alt_map:
-        alt_key = alt_map[key]
-        key = -1
     return key, alt_key
 
 
@@ -247,11 +243,6 @@ def handle_player_input(app_data, vlc, key, alt_key, do_menu_action, shutdown):
             app_data.confirm_delete = False
         return HANDLED
 
-    # Ctrl+Q: exit app
-    if key == 17:
-        shutdown()
-        return EXIT
-
     # F1: help
     if key == curses.KEY_F1:
         app_data.show_about = True
@@ -312,9 +303,9 @@ def handle_player_input(app_data, vlc, key, alt_key, do_menu_action, shutdown):
     elif app_data.focus != "transport" and key == ord(" "):
         vlc.toggle_play()
     # Volume
-    elif key == ord("+") or key == 465:
+    elif key == ord("+"):
         vlc.change_volume(5)
-    elif key == ord("-") or key == 464:
+    elif key == ord("-"):
         vlc.change_volume(-5)
     # Focus-specific
     elif app_data.focus == "timebar":

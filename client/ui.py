@@ -127,7 +127,7 @@ def draw_snake_overlay(stdscr, app_data, cy, L, clr):
 def draw_interface(stdscr, app_data, vlc, update_event):
     while not update_event.is_set():
         try:
-            stdscr.clear()
+            stdscr.erase()
             max_y, max_x = stdscr.getmaxyx()
             if max_y < 15 or max_x < 46:
                 safe_addstr(stdscr, 0, 1, "Window too small! >_<")
@@ -330,7 +330,12 @@ def draw_interface(stdscr, app_data, vlc, update_event):
                 else:
                     if app_data.save_message:
                         app_data.save_message = ""
-                    safe_addstr(stdscr, sy, 1, hint, clr)
+                    if vlc.connection_error:
+                        err_hint = "Connection error! [Alt+C] Config "
+                        safe_addstr(stdscr, sy, 1, err_hint,
+                                    curses.color_pair(2) | curses.A_BOLD)
+                    else:
+                        safe_addstr(stdscr, sy, 1, hint, clr)
                     # Menu hint on the right side of the status bar
                     menu_hint = "[F10] Menu "
                     safe_addstr(stdscr, sy, max_x - len(menu_hint) - 1, menu_hint, clr)

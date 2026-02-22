@@ -27,7 +27,7 @@ def draw_stats_overlay(stdscr, app_data, max_y, max_x, clr):
 def draw_help_overlay(stdscr, app_data, max_y, max_x, clr):
     """Draw the scrollable help overlay centered on screen."""
     help_lines = [
-        "Wyna Audio Panel v1.1",
+        "Wyna Audio Panel v1.2",
         "A TUI remote control for VLC player",
         "",
         "--- Server ---",
@@ -49,7 +49,7 @@ def draw_help_overlay(stdscr, app_data, max_y, max_x, clr):
         "  [Alt+S]       Show stats",
         "  [Alt+L]       Focus library",
         "  [Esc]         Close dialog / Cancel",
-        "  [Ctrl+Q]      Exit app",
+        "  [Ctrl+C]      Exit app",
         "  [F1]          Show help",
         "  [F2]          Edit selected library entry",
         "  [F12]         Command bar",
@@ -120,7 +120,7 @@ def draw_config_overlay(stdscr, app_data, max_y, max_x, clr):
 def draw_edit_overlay(stdscr, app_data, max_y, max_x, clr):
     """Draw the edit item overlay centered on screen."""
     edit_fields = ["Name", "Type", "Path"]
-    field_w = 30
+    field_w = 34
     label_w = 6
     box_w = label_w + field_w + 8
     box_h = len(edit_fields) * 2 + 5

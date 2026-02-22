@@ -1,6 +1,9 @@
 import curses
+import locale
 import time
 import threading
+
+locale.setlocale(locale.LC_ALL, '')
 
 from vlc_api import VLCapi
 from appdata import AppData
@@ -76,50 +79,44 @@ def main(stdscr):
             app_data.edit_delete_item()
         return False
 
-    # Build Alt key mapping for Windows (PDCurses sends special key codes)
-    _alt_map = {}
-    for _ch in "abcdefghijklmnopqrstuvwxyz":
-        _name = f"ALT_{_ch.upper()}"
-        if hasattr(curses, _name):
-            _alt_map[getattr(curses, _name)] = ord(_ch)
-    for _ch in "0123456789":
-        _name = f"ALT_{_ch}"
-        if hasattr(curses, _name):
-            _alt_map[getattr(curses, _name)] = ord(_ch)
+    try:
+        while True:
+            key, alt_key = read_key(stdscr)
+            app_data.keypress(alt_key if alt_key is not None else key)
 
-    while True:
-        key, alt_key = read_key(stdscr, _alt_map)
-        app_data.keypress(alt_key if alt_key is not None else key)
+            if app_data.show_menu:
+                result = handle_menu_input(app_data, key, alt_key, do_menu_action)
+                if result == EXIT:
+                    break
+                if result == HANDLED:
+                    continue
 
-        if app_data.show_menu:
-            result = handle_menu_input(app_data, key, alt_key, do_menu_action)
-            if result == EXIT:
-                break
-            if result == HANDLED:
+            if app_data.show_command:
+                if handle_command_input(app_data, key, shutdown, vlc) == EXIT:
+                    break
                 continue
 
-        if app_data.show_command:
-            if handle_command_input(app_data, key, shutdown, vlc) == EXIT:
+            if app_data.snake.active:
+                handle_snake_input(app_data, key)
+                continue
+
+            if app_data.show_config:
+                handle_config_input(app_data, key, alt_key)
+                continue
+
+            if app_data.show_edit:
+                handle_edit_input(app_data, key)
+                continue
+
+            if app_data.show_about or app_data.show_stats:
+                handle_overlay_input(app_data, key, alt_key)
+                continue
+
+            if handle_player_input(app_data, vlc, key, alt_key, do_menu_action, shutdown) == EXIT:
                 break
-            continue
+    except KeyboardInterrupt:
+        pass
 
-        if app_data.snake.active:
-            handle_snake_input(app_data, key)
-            continue
-
-        if app_data.show_config:
-            handle_config_input(app_data, key, alt_key)
-            continue
-
-        if app_data.show_edit:
-            handle_edit_input(app_data, key)
-            continue
-
-        if app_data.show_about or app_data.show_stats:
-            handle_overlay_input(app_data, key, alt_key)
-            continue
-
-        if handle_player_input(app_data, vlc, key, alt_key, do_menu_action, shutdown) == EXIT:
-            break
+    shutdown()
 
 curses.wrapper(main)
